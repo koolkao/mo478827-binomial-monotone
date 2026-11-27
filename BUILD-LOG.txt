@@ -1,0 +1,280 @@
+Build log: Lean v4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, from-scratch build of this package's two modules (.lake/build removed first; Mathlib already compiled), finished 2026-11-27T23:21:58Z.
+The build was started through our local compile gate (it waits while the machine is loaded); its one status line was:
+  gate: load=31 waited=0s freeGB=19 at 2026-11-27T23:20:32Z
+Below it, the lake output is unedited. The warnings are linter and deprecation notices in MO478827.lean (deprecated
+aliases such as if_pos/if_neg/push_neg, unused simp arguments or tactics) and Lake's notice that the files do not
+start with `module`. None is an error. A summary count of the warnings comes first, then the full output.
+
+$ lake build 2>&1 | grep '^warning' | sed 's/:[0-9]*:[0-9]*:/:/' | sort | uniq -c   # summary
+   9 warning: MO478827.lean: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   9 warning: MO478827.lean: `if_pos` has been deprecated: Use `ite_eq_left` instead
+   2 warning: MO478827.lean: `if_true` has been deprecated: Use `ite_true` instead
+  16 warning: MO478827.lean: `push_neg` has been deprecated. Prefer using `push Not` instead.
+   1 warning: MO478827.lean: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+   2 warning: MO478827.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+   1 warning: MO478827.lean: This simp argument is unused:
+   1 warning: MO478827.lean: this tactic is never executed
+   1 warning: MO478827.lean: Unused tactic linter: `<;>` can be removed.
+   2 warning: MO478827.lean: Unused tactic linter: `<;>` can be replaced with `;`.
+   1 warning: MO478827.lean: Unused tactic linter: `ring` is never executed.
+   2 warning: MO478827.lean: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+$ lake build
+⚠ [18250/18255] Built MO478827 (60s)
+warning: MO478827.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MO478827.lean:223:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:272:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:309:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:313:22: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:323:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:328:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:333:22: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:381:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:383:24: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:305:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MO478827.lean:305:76: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MO478827.lean:566:17: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MO478827.lean:566:13: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MO478827.lean:566:17: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MO478827.lean:653:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:661:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:703:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:725:22: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:746:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:798:9: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MO478827.lean:798:9: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MO478827.lean:817:33: This simp argument is unused:
+  Nat.choose_eq_zero_of_lt (Nat.lt_succ_self n)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MO478827.lean:832:25: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MO478827.lean:850:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MO478827.lean:893:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:893:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:893:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:898:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:898:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:898:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:912:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:912:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:916:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:916:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:919:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:919:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:966:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:1062:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: MO478827.lean:1143:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:1160:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:1181:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: MO478827.lean:1236:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:1236:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MO478827.lean:1239:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MO478827.lean:1239:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18251/18255] Ran MO478827:irArts
+warning: MO478827.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18253/18255] Built Check (13s)
+info: Check.lean:166:0: 'MO478827.fk_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:167:0: 'MO478827.mo478827' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:168:0: 'MO478827.lemmaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:169:0: 'MO478827Check.binPMF_isPMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:170:0: 'MO478827Check.f_eq_fk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:171:0: 'MO478827Check.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:172:0: 'MO478827Check.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:173:0: 'MO478827Check.prop2_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:174:0: 'MO478827Check.prop2_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:175:0: 'MO478827Check.prop2_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:176:0: 'MO478827Check.prop2_not_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:177:0: 'MO478827Check.fact1_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:178:0: 'MO478827Check.prob_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:179:0: 'MO478827Check.prob_eq_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:180:0: 'MO478827Check.theorem1_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:181:0: 'MO478827Check.answer_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18255 jobs).
+
+$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" MO478827.lean Check.lean
+MO478827.lean:215:  -- monotonicity of the partial sums in the range
+(the only match is the word "partial" in a comment)
+
+$ grep -n "set_option" MO478827.lean Check.lean
+MO478827.lean:141:set_option maxHeartbeats 1000000 in
+
+$ wc -l MO478827.lean Check.lean
+    1258 MO478827.lean
+     181 Check.lean
+    1439 total

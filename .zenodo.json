@@ -1,0 +1,40 @@
+{
+  "title": "P((1+g)X + lY > k) is strictly decreasing in p when 2l <= 1+g, but not for all g, l in (0,1) (Lean-checked): an answer to MathOverflow 478827",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Kao, Ming-Chih",
+      "affiliation": "Stanford University"
+    }
+  ],
+  "description": "MathOverflow 478827 asks whether f_k(p) = P((1+g)X + lY > k), with X ~ Bin(k,1-p) and Y ~ Bin(k,p) independent and g, l in (0,1), g >= l, is strictly decreasing in p in [0,1]. The answer is yes (Theorem 1): for every k >= 1, f_k is strictly decreasing on [0,1] whenever 0 < g < 1 and 0 < l <= (1+g)/2, which contains the question's range 0 < l <= g < 1. The hypothesis cannot simply be dropped (Proposition 2): for k = 10, g = 1/7, l = 99/100, f_10(1/2) = 617125/2^20 < f_10(3/4) = 659148839341/4^20. The proof writes -f_k'(p)/k (the asker's derivative formula) as a positive multiple of a polynomial in p/(1-p) whose negative monomials are isolated, one per step of a staircase region, and dominates each by AM-GM against neighbouring positive monomials that no other step uses; one case reduces to an inequality about integers (Lemma C). Machine-checked in Lean 4 / Mathlib (Lean v4.36.0; axioms propext, Classical.choice and Quot.sound only): Theorem 1, the question as asked, and Proposition 2 (exact values, failure of monotonicity), in an independent restatement from the question text with explicit binomial sums and with Mathlib's binomial distribution (for any independent X, Y with these laws). The sign of f_10' on a grid and the numerical scans are computed in Python, not in Lean. Context: f_k is the payoff-sampling dynamic of the hawk-dove game of Arigapudi, Heller and Schreiber (arXiv:2107.08423, eq. 3.2), whose Fact 1 states strict decrease for all g, l in (0,1); Proposition 2 shows that this does not hold as stated in the arXiv version, and Theorem 1 proves it when 2l <= 1+g (including g = l). We did not read the 2025 journal version (Games Econ. Behav. 151, doi:10.1016/j.geb.2025.03.003), which may differ. New as far as we have searched; the search and its limits are listed in NOTE.md. The text and code were written by Claude Code agents directed by the author, who is responsible for the work; the proof route follows a sketch by Fable (Anthropic).",
+  "license": "Apache-2.0",
+  "keywords": [
+    "binomial distribution",
+    "monotonicity",
+    "weighted binomial sum",
+    "hawk-dove game",
+    "payoff sampling dynamics",
+    "best experienced payoff",
+    "Lean 4",
+    "MathOverflow"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathoverflow.net/questions/478827",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2107.08423",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.geb.2025.03.003",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+B k 2 min D/D+ 0.3787 at (g,l,p) (0.275, 0.6574, 0.64) instances with f' > 0: 0 of 1000
+B k 3 min D/D+ 0.1389 at (g,l,p) (0.0441, 0.8621, 0.59) instances with f' > 0: 0 of 1000
+B k 5 min D/D+ 0.0133 at (g,l,p) (0.0012, 0.8296, 0.47) instances with f' > 0: 0 of 1000
+B k 10 min D/D+ -0.0404 at (g,l,p) (0.0039, 0.9289, 0.29) instances with f' > 0: 45 of 1000
+B k 20 min D/D+ -0.0565 at (g,l,p) (0.0009, 0.9223, 0.16) instances with f' > 0: 29 of 1000
+B k 50 min D/D+ -0.0504 at (g,l,p) (0.154, 0.9995, 0.9454) instances with f' > 0: 19 of 1000
+B k 100 min D/D+ -0.0606 at (g,l,p) (0.0007, 0.8717, 0.0298) instances with f' > 0: 6 of 1000
+B k 200 min D/D+ -0.0115 at (g,l,p) (0.1365, 0.9981, 0.9702) instances with f' > 0: 3 of 1000
+B k 400 min D/D+ -0.0209 at (g,l,p) (0.0276, 0.9998, 0.9702) instances with f' > 0: 3 of 1000

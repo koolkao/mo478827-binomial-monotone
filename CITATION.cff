@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+title: "P((1+g)X + lY > k) is strictly decreasing in p when 2l <= 1+g, but not for all g, l in (0,1) (Lean-checked): an answer to MathOverflow 478827"
+authors:
+  - family-names: Kao
+    given-names: Ming-Chih
+    affiliation: Stanford University
+type: software
+abstract: >-
+  Answer (yes) to MathOverflow 478827: for independent X ~ Bin(k,1-p) and Y ~ Bin(k,p), k >= 1,
+  f_k(p) = P((1+g)X + lY > k) is strictly decreasing on [0,1] whenever 0 < g < 1 and 0 < l <= (1+g)/2, in
+  particular for the question's range 0 < l <= g < 1 (Theorem 1). For k = 10, g = 1/7, l = 99/100,
+  f_10(1/2) = 617125/2^20 < f_10(3/4) = 659148839341/4^20, so the hypothesis cannot simply be dropped
+  (Proposition 2). Both are Lean-checked (Lean 4 / Mathlib v4.36.0, standard axioms), with an independent
+  restatement from the question text using explicit binomial sums and Mathlib's binomial distribution. f_k is the
+  payoff-sampling dynamic of Arigapudi, Heller and Schreiber (arXiv:2107.08423, eq. 3.2); Proposition 2 shows that
+  their Fact 1 (strict decrease for all g, l in (0,1)), as stated in the arXiv version, does not hold in general,
+  and Theorem 1 proves it when 2l <= 1+g. The 2025 journal version was not read. Written by Claude Code agents
+  directed by the author, who is responsible for the work; the proof route follows a sketch by Fable (Anthropic).
+version: 1.0.0
+date-released: 2026-11-27
+license: Apache-2.0
+repository-code: "https://github.com/koolkao/mo478827-binomial-monotone"
+keywords: [binomial distribution, monotonicity, weighted binomial sum, hawk-dove game, payoff sampling dynamics, best experienced payoff, Lean 4, MathOverflow]
+references:
+  - type: generic
+    title: "Probability of sum of i.i.d. random variables being positive (MathOverflow question 478827)"
+    authors: [{name: EGT}]
+    url: "https://mathoverflow.net/questions/478827"
+  - type: article
+    title: "Sampling dynamics and stable mixing in hawk-dove games"
+    authors:
+      - {family-names: Arigapudi, given-names: Srinivas}
+      - {family-names: Heller, given-names: Yuval}
+      - {family-names: Schreiber, given-names: Amnon}
+    year: 2022
+    identifiers:
+      - {type: other, value: "arXiv:2107.08423"}
+    doi: 10.48550/arXiv.2107.08423
+  - type: article
+    title: "Stable mixing in Hawk-Dove Games under best experienced payoff dynamics"
+    authors:
+      - {family-names: Arigapudi, given-names: Srinivas}
+      - {family-names: Heller, given-names: Yuval}
+    journal: "Games and Economic Behavior"
+    volume: 151
+    start: 148
+    end: 161
+    year: 2025
+    doi: 10.1016/j.geb.2025.03.003
