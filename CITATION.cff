@@ -4,7 +4,7 @@ title: "P((1+g)X + lY > k) is strictly decreasing in p when 2l <= 1+g, but not f
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Answer (yes) to MathOverflow 478827: for independent X ~ Bin(k,1-p) and Y ~ Bin(k,p), k >= 1,

@@ -1,6 +1,6 @@
 # A weighted two-binomial tail that decreases in p (MathOverflow 478827)
 
-Ming-Chih Kao (Stanford University), 27 November 2026. Written by Claude Code agents (Anthropic) directed by the
+Ming-Chih Kao, 27 November 2026. Written by Claude Code agents (Anthropic) directed by the
 author, who reviewed it and is responsible for it. Credits are in Section 9.
 
 ## The question

@@ -111,7 +111,7 @@ Numerics (optional; Python 3 with numpy, scipy and mpmath): `cd code && sh run_a
 
 ## 6. Authorship, AI disclosure, license
 
-- Ming-Chih Kao (Stanford University, GitHub @koolkao).
+- Ming-Chih Kao (GitHub @koolkao).
 - The proofs, the Lean code and this text were written by Claude Code agents (Anthropic) directed by the owner.
   Fable (Anthropic) contributed the proof sketch credited above.
 - Independent automated reviews checked the mathematics (Fable, Astra 6.2, Gemini 4 Neon), the Lean statement
